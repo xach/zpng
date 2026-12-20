@@ -28,7 +28,7 @@
 
 (asdf:defsystem #:zpng
   :depends-on (#:salza2)
-  :version "1.2.2"
+  :version "1.2.3"
   :in-order-to ((asdf:test-op (asdf:test-op "zpng/test")))
   :description "Create PNG files"
   :license "BSD"
@@ -49,7 +49,7 @@
 
 (asdf:defsystem #:zpng/test
   :depends-on (#:zpng #:parachute #:chipz)
-  :version "1.2.2"
+  :version "1.2.3"
   :description "Tests for zpng"
   :license "BSD"
   :perform (asdf:test-op (op c)
