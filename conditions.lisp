@@ -44,6 +44,23 @@
                      (invalid-size-width condition)
                      (invalid-size-height condition)))))
 
+(define-condition unsupported-option (zpng-error)
+  ((option
+    :initarg :option
+    :reader unsupported-option-option)
+   (value
+    :initarg :value
+    :reader unsupported-option-value)
+   (supported
+    :initarg :supported
+    :reader unsupported-option-supported))
+  (:report (lambda (condition stream)
+             (format stream "Unsupported ~S value ~S; ZPNG supports ~
+                             only ~{~S~^, ~}"
+                     (unsupported-option-option condition)
+                     (unsupported-option-value condition)
+                     (unsupported-option-supported condition)))))
+
 (define-condition invalid-row-length (zpng-error)
   ((expected-length
     :initarg :expected-length

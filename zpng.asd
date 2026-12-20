@@ -29,6 +29,7 @@
 (asdf:defsystem #:zpng
   :depends-on (#:salza2)
   :version "1.2.2"
+  :in-order-to ((asdf:test-op (asdf:test-op "zpng/test")))
   :description "Create PNG files"
   :license "BSD"
   :components ((:file "package")
@@ -45,3 +46,18 @@
                                    "chunk"
                                    "conditions"
                                    "utils"))))
+
+(asdf:defsystem #:zpng/test
+  :depends-on (#:zpng #:parachute #:chipz)
+  :version "1.2.2"
+  :description "Tests for zpng"
+  :license "BSD"
+  :perform (asdf:test-op (op c)
+             (unless (eql :passed
+                          (uiop:symbol-call
+                           :parachute :status
+                           (uiop:symbol-call :parachute :test :zpng-test)))
+               (error "Tests failed")))
+  :pathname "test/"
+  :components ((:file "package")
+               (:file "tests" :depends-on ("package"))))

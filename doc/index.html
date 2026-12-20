@@ -90,6 +90,7 @@ The latest version is 1.2.2, released on March 12th, 2015.
 <li> <a href='#invalid-size'><tt>invalid-size</tt></a>
 <li> <a href='#invalid-size-width'><tt>invalid-size-width</tt></a>
 <li> <a href='#invalid-size-height'><tt>invalid-size-height</tt></a>
+<li> <a href='#unsupported-option'><tt>unsupported-option</tt></a>
 <li> <a href='#invalid-row-length'><tt>invalid-row-length</tt></a>
 <li> <a href='#insufficient-rows'><tt>insufficient-rows</tt></a>
 <li> <a href='#incomplete-row'><tt>incomplete-row</tt></a>
@@ -127,6 +128,11 @@ subset of them.
 <li> does not support filtering
 <li> does not support indexed color
 </ul>
+
+<p>Creating a PNG with a <tt>:bpp</tt> other than 8, or with a
+<tt>:color-type</tt> of <tt>:indexed-color</tt>, signals
+an <a href='#unsupported-option'><tt>UNSUPPORTED-OPTION</tt></a>
+error.
 
 
 <a name='sect-examples'><h3>Examples</h3></a>
@@ -549,6 +555,30 @@ created. Valid PNGs have positive width and height.
 
 <blockquote>
 These accessors provide the invalid size used for a PNG.
+</blockquote>
+
+
+<p><a name='unsupported-option'>[Condition]</a><br>
+<b>unsupported-option</b>
+
+<blockquote>
+A condition of this type is signaled when a PNG is created with an
+option ZPNG can't write correctly: a <tt>:bpp</tt> other than 8, or a
+<tt>:color-type</tt> other than <tt>:grayscale</tt>,
+<tt>:truecolor</tt>, <tt>:grayscale-alpha</tt>
+or <tt>:truecolor-alpha</tt>.
+</blockquote>
+
+
+<p><a name='unsupported-option-option'>[Accessors]</a><br>
+<b>unsupported-option-option</b> <i>condition</i> => <i>option</i><br>
+<b>unsupported-option-value</b> <i>condition</i> => <i>value</i><br>
+<b>unsupported-option-supported</b> <i>condition</i> => <i>supported-values</i>
+
+<blockquote>
+These accessors provide the option (<tt>:bpp</tt>
+or <tt>:color-type</tt>), the unsupported value given for it, and a
+list of the values ZPNG supports.
 </blockquote>
 
 

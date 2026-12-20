@@ -102,6 +102,28 @@
              :width width
              :height height))))
 
+(defparameter *supported-color-types*
+  '(:grayscale :truecolor :grayscale-alpha :truecolor-alpha)
+  "The color types ZPNG can write. PNG's indexed color needs a palette
+\(PLTE) chunk, which ZPNG does not write.")
+
+(defun check-options (png)
+  "Signal UNSUPPORTED-OPTION if PNG asks for something ZPNG can't
+write correctly."
+  (unless (eql (bpp png) 8)
+    (error 'unsupported-option
+           :option :bpp
+           :value (bpp png)
+           :supported '(8)))
+  (unless (member (color-type png) *supported-color-types*)
+    (error 'unsupported-option
+           :option :color-type
+           :value (color-type png)
+           :supported *supported-color-types*)))
+
+(defmethod initialize-instance :after ((png base-png) &key)
+  (check-options png))
+
 (defmethod initialize-instance :after ((png png) &rest args &key image-data)
   (declare (ignore args))
   (check-size png)
@@ -288,4 +310,4 @@
   png)
 
 (defmethod pixels-left-in-row ((png pixel-streamed-png))
-  (/ (- (current-offset png) (rowstride png)) (samples-per-pixel png)))
+  (/ (- (rowstride png) (current-offset png)) (samples-per-pixel png)))

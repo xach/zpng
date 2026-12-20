@@ -61,6 +61,10 @@
    #:invalid-size
    #:invalid-size-width
    #:invalid-size-height
+   #:unsupported-option
+   #:unsupported-option-option
+   #:unsupported-option-value
+   #:unsupported-option-supported
    #:invalid-row-length
    #:insufficient-rows
    #:incomplete-row
